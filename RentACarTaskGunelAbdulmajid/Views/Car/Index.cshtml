@@ -1,0 +1,169 @@
+﻿@{
+    CarViewModel model = Model;
+    var cars = model.Cars;
+    var bodyTypes = model.BodyTypes;
+    var vehicleTypes = model.VehicleTypes;
+}
+<div class="no-bottom no-top zebra" id="content">
+    <div id="top"></div>
+
+    <!-- section begin -->
+    <section id="subheader" class="jarallax text-light">
+        <img src="images/background/2.jpg" class="jarallax-img" alt="">
+        <div class="center-y relative text-center">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12 text-center">
+                        <h1>Cars</h1>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- section close -->
+
+    <section id="section-cars">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3">
+                    <div class="item_filter_group">
+                        <h4>Vehicle Type</h4>
+                        <div class="de_form">
+                            @foreach (var vehicleType in vehicleTypes)
+                            {
+                                <div class="de_checkbox">
+                                    <input id="@vehicleType.Name" name="@vehicleType.Name" type="checkbox" value="@vehicleType.Name">
+                                    <label for="@vehicleType.Name">@vehicleType.Name</label>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="item_filter_group">
+                        <h4>Car Body Type</h4>
+                        <div class="de_form">
+                            @foreach (var bodyType in bodyTypes)
+                            {
+                                <div class="de_checkbox">
+                                    <input id="@bodyType.Name" name="@bodyType.Name" type="checkbox" value="@bodyType.Name">
+                                    <label for="@bodyType.Name">@bodyType.Name</label>
+                                </div>
+                            }
+
+                        </div>
+                    </div>
+
+                    <div class="item_filter_group">
+                        <h4>Car Seats</h4>
+                        <div class="de_form">
+                            <div class="de_checkbox">
+                                <input id="car_seat_1" name="car_seat_1" type="checkbox" value="car_seat_1">
+                                <label for="car_seat_1">2 seats</label>
+                            </div>
+
+                            <div class="de_checkbox">
+                                <input id="car_seat_2" name="car_seat_2" type="checkbox" value="car_seat_2">
+                                <label for="car_seat_2">4 seats</label>
+                            </div>
+
+                            <div class="de_checkbox">
+                                <input id="car_seat_3" name="car_seat_3" type="checkbox" value="car_seat_3">
+                                <label for="car_seat_3">6 seats</label>
+                            </div>
+
+                            <div class="de_checkbox">
+                                <input id="car_seat_4" name="car_seat_4" type="checkbox" value="car_seat_4">
+                                <label for="car_seat_4">6+ seats</label>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="item_filter_group">
+                        <h4>Car Engine Capacity (cc)</h4>
+                        <div class="de_form">
+                            <div class="de_checkbox">
+                                <input id="car_engine_1" name="car_engine_1" type="checkbox" value="car_engine_1">
+                                <label for="car_engine_1">1000 - 2000</label>
+                            </div>
+
+                            <div class="de_checkbox">
+                                <input id="car_engine_2" name="car_engine_2" type="checkbox" value="car_engine_2">
+                                <label for="car_engine_2">2000 - 4000</label>
+                            </div>
+
+                            <div class="de_checkbox">
+                                <input id="car_engine_3" name="car_engine_3" type="checkbox" value="car_engine_3">
+                                <label for="car_engine_3">4000 - 6000</label>
+                            </div>
+
+                            <div class="de_checkbox">
+                                <input id="car_engine_4" name="car_engine_4" type="checkbox" value="car_engine_4">
+                                <label for="car_engine_4">6000+</label>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="item_filter_group">
+                        <h4>Price ($)</h4>
+                        <div class="price-input">
+                            <div class="field">
+                                <span>Min</span>
+                                <input type="number" class="input-min" value="0">
+                            </div>
+                            <div class="field">
+                                <span>Max</span>
+                                <input type="number" class="input-max" value="2000">
+                            </div>
+                        </div>
+                        <div class="slider">
+                            <div class="progress"></div>
+                        </div>
+                        <div class="range-input">
+                            <input type="range" class="range-min" min="0" max="2000" value="0" step="1">
+                            <input type="range" class="range-max" min="0" max="2000" value="2000" step="1">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-9">
+                    <div class="row" id="carContainer">
+        
+                            <partial name="_CarPartialLoadMore" model="@cars"></partial>
+
+                    </div>
+                    <div style="margin:0 auto">
+                        <button class="btn btn-primary" id="btnLoadMore">Load more</button>
+                    </div>
+                </div>
+               
+            </div>
+        </div>
+        <input value="@ViewBag.ProductCount" type="hidden" id="productCount" />
+    </section>
+</div>
+
+<script>
+    const loadMore = document.getElementById("btnLoadMore")
+    const carContainer = document.getElementById("carContainer");
+
+    let productCount = document.getElementById("productCount").value;
+    let skip=3;
+
+    loadMore.addEventListener('click', function(){
+        fetch(`https://localhost:7153/car/partial?skip=${skip}`)
+        .then(response=>response.text())
+        .then(html=>{
+            carContainer.innerHTML+=html;
+        });
+
+    skip+=3;
+    if(skip>=productCount)
+    loadMore.remove();
+    });
+
+   
+
+</script>

@@ -1,0 +1,30 @@
+﻿@model List<Car>
+
+@foreach (var car in Model)
+{
+    <div class="col-xl-4 col-lg-6">
+        <div class="de-item mb30">
+            <div class="d-img">
+                <img src="~/images/cars/@car.CoverImageUrl" class="img-fluid" alt="">
+            </div>
+            <div class="d-info">
+                <div class="d-text">
+                    <h4>@car.Model.Brand.Name @car.Model.Name</h4>
+                    <div class="d-item_like">
+                        <i class="fa fa-heart"></i><span>74</span>
+                    </div>
+                    <div class="d-atr-group">
+                        <span class="d-atr"><img src="~/images/icons/1-green.svg" alt="">@car.CountOfSeats</span>
+                        <span class="d-atr"><img src="~/images/icons/2-green.svg" alt="">@car.Luggage</span>
+                        <span class="d-atr"><img src="~/images/icons/3-green.svg" alt="">@car.CountOfDoors</span>
+                        <span class="d-atr"><img src="~/images/icons/4-green.svg" alt="">@car.BodyType.Name</span>
+                    </div>
+                    <div class="d-price">
+                        Daily rate from <span>$@car.Price</span>
+                        <a class="btn-main" href="car-single.html">Rent Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>        
+</div>
+}                        

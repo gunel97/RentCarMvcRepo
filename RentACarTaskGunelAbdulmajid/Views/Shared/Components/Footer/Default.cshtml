@@ -1,0 +1,78 @@
+﻿@{
+    FooterViewModel model = Model;
+    var socials = model.Socials;
+    var bio = model.Bio;
+}
+
+<footer class="text-light">
+    <div class="container">
+        <div class="row g-custom-x">
+            <div class="col-lg-3">
+                <div class="widget">
+                    <h5>About Rentaly</h5>
+                    <p>@bio?.About</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3">
+                <div class="widget">
+                    <h5>Contact Info</h5>
+                    <address class="s1">
+                        <span><i class="@bio?.AddressIconUrl"></i>@bio?.Address</span>
+                        <span><i class="@bio?.PhoneIconUrl"></i>@bio?.Phone2</span>
+                        <span><i class="@bio?.EmailIconUrl"></i><a href="https://www.madebydesignesia.com/cdn-cgi/l/email-protection#accfc3c2d8cdcfd8ecc9d4cdc1dcc0c982cfc3c1"><span class="__cf_email__" data-cfemail="583b37362c393b2c183d20393528343d763b3735">@bio?.Email</span></a></span>
+                        <span><i class="@bio?.PdfIconUrl"></i><a href="@bio?.BrochureUrl">Download Brochure</a></span>
+                    </address>
+                </div>
+            </div>
+
+            <div class="col-lg-3">
+                <h5>Quick Links</h5>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="widget">
+                            <ul>
+                                <li><a href="#">About</a></li>
+                                <li><a href="#">Blog</a></li>
+                                <li><a href="#">Careers</a></li>
+                                <li><a href="#">News</a></li>
+                                <li><a href="#">Partners</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3">
+                <div class="widget">
+                    <h5>Social Network</h5>
+                    <div class="social-icons">
+                        @foreach (var social in socials)
+                        {
+                            <a href="#"><i class="@social.IconUrl"></i></a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="subfooter">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="de-flex">
+                        <div class="de-flex-col">
+                            <a href="index.html">
+                                Copyright 2025 - Rentaly by Designesia
+                            </a>
+                        </div>
+                        <ul class="menu-simple">
+                            <li><a href="#">Terms &amp; Conditions</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
